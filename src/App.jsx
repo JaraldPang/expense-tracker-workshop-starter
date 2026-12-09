@@ -210,11 +210,11 @@ function App() {
       <section className="budget" aria-labelledby="budget-heading">
         <h2 id="budget-heading">Monthly budget</h2>
         {totalBudgetCents === null ? (
-          <p className="budget-empty">No total budget set.</p>
+          <p className="budget-empty">No total budget set. Enter an amount below and choose Save total to set one.</p>
         ) : (
           <p className="budget-total">Total budget: {formatMoney(totalBudgetCents)}</p>
         )}
-        <form aria-label="Total budget form" onSubmit={handleSaveTotalBudget}>
+        <form aria-label="Total budget form" noValidate onSubmit={handleSaveTotalBudget}>
           <label htmlFor="total-budget">
             Total budget (USD)
             <input
@@ -226,7 +226,10 @@ function App() {
               max="1000000"
               step="0.01"
               value={totalBudgetInput}
-              onChange={(e) => setTotalBudgetInput(e.target.value)}
+              onChange={(e) => {
+                setTotalBudgetInput(e.target.value)
+                setBudgetError('')
+              }}
             />
           </label>
           <button type="submit">Save total</button>
@@ -239,7 +242,9 @@ function App() {
 
         <h3>Category budgets</h3>
         {Object.keys(categoryBudgets).length === 0 ? (
-          <p className="budget-empty">No category budgets set.</p>
+          <p className="budget-empty">
+            No category budgets set. Choose a category, enter an amount, and choose Set category budget.
+          </p>
         ) : (
           <ul aria-label="Category budgets">
             {budgetCategories
@@ -260,7 +265,7 @@ function App() {
               ))}
           </ul>
         )}
-        <form aria-label="Category budget form" onSubmit={handleSaveCategoryBudget}>
+        <form aria-label="Category budget form" noValidate onSubmit={handleSaveCategoryBudget}>
           <label htmlFor="budget-category">
             Budget category
             <select
@@ -287,7 +292,10 @@ function App() {
               max="1000000"
               step="0.01"
               value={categoryBudgetInput}
-              onChange={(e) => setCategoryBudgetInput(e.target.value)}
+              onChange={(e) => {
+                setCategoryBudgetInput(e.target.value)
+                setBudgetError('')
+              }}
             />
           </label>
           <button type="submit">Set category budget</button>
